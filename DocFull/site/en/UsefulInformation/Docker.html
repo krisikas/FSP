@@ -1,0 +1,628 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="prev" title="ROS 2 Commands" href="ROS2/Commands.html">
+
+    <link rel="shortcut icon" href="../_static/coex.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Docker - clover2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #fb4616;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #fb4616;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #fb4616;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">clover2  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Assembly.html">Assembly Guide</a><input aria-label="Toggle navigation of Assembly Guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Assembly/Clover5.html">Klever 5 CODE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Assembly/Clover5Dev.html">Klever 5 DEV</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Assembly/Clover5FPV.html">Klever 5 FPV</a><input aria-label="Toggle navigation of Klever 5 FPV" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware.html">Firmware</a><input aria-label="Toggle navigation of Firmware" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware/FirmwareBetaflight.html">Flashing Betaflight</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware/FirmwarePX4.html">Switching to PX4</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Assembly/Clover5FPV/BetaflightSetup.html">Setup Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Assembly/Clover5FPV/Radio.html">Radio Controller Setup Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Setup.html">Setup Guide</a><input aria-label="Toggle navigation of Setup Guide" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Setup/QGC.html">Flight Controller</a><input aria-label="Toggle navigation of Flight Controller" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Calibration.html">Sensor Calibration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Radio.html">Radio Controller Setup Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Modes.html">Flight Mode Configuration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Power.html">Power System Configuration Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Setup/RPi.html">Raspberry Pi</a><input aria-label="Toggle navigation of Raspberry Pi" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/DroneConnection.html">How to Connect to Your Quadcopter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/ArucoMap.html">How to Create a Marker Map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/DroneSettings.html">How to Configure Your Quadcopter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/WifiNetworkManager.html">Wi-Fi Configuration Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Programming.html">Programming Guide</a><input aria-label="Toggle navigation of Programming Guide" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Programming/Frames.html">Coordinate Systems</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Programming/AutonomousFlight.html">Autonomous Flight: How to Program Your Quadcopter</a><input aria-label="Toggle navigation of Autonomous Flight: How to Program Your Quadcopter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/LED.html">LED strip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Display.html">Display</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Simulator.html">Simulator</a><input aria-label="Toggle navigation of Simulator" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Simulator/Installation.html">Simulator Installation Guide</a><input aria-label="Toggle navigation of Simulator Installation Guide" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/DevContainer.html">Dev Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/VmWare.html">VMware Workstation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/UTM.html">UTM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Simulator/Usage.html">Simulator Usage Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../AdditionalEquipment.html">Additional Equipment</a><input aria-label="Toggle navigation of Additional Equipment" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../AdditionalEquipment/ThermalCamera.html">Thermal Imaging Camera User Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../AdditionalEquipment/RPLidar.html">LiDAR User Guide</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../AdditionalEquipment/Hailo.html">Hailo-8L (AI HAT+) Neural Accelerator</a><input aria-label="Toggle navigation of Hailo-8L (AI HAT+) Neural Accelerator" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../AdditionalEquipment/Hailo/HailoModel.html">How to Convert YOLOv8 to HEF</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../UsefulInformation.html">Useful Information</a><input aria-label="Toggle navigation of Useful Information" checked="" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="YAML.html">YAML</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ROS2.html">ROS 2</a><input aria-label="Toggle navigation of ROS 2" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="ROS2/Nodes.html">Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ROS2/Commands.html">ROS 2 Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Docker</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+<div class="sidebar-tree">
+    <p class="caption" role="heading">
+        <span class="caption-text">Language</span>
+    </p>
+    <ul><li class="toctree-l1 current current-page">
+            <a class="reference internal" href="#">English</a>
+        </li><li class="toctree-l1">
+            <a class="reference internal" href="../../ru/UsefulInformation/Docker.html">Русский</a>
+        </li></ul>
+</div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/klever-coex/clover2/blob/master/docs/en/UsefulInformation/Docker.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/klever-coex/clover2/edit/master/docs/en/UsefulInformation/Docker.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="docker">
+<h1>Docker<a class="headerlink" href="#docker" title="Link to this heading">¶</a></h1>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/docker-logo.webp"><img alt="Docker" src="../_images/docker-logo.webp" style="width: 90%;" />
+</a>
+</figure>
+<br>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<p>Whether you are developing a web application, a backend service, or a complex robotic algorithm, you almost always rely on external dependencies: specific libraries, software packages, and various configuration files.</p>
+<p>You can install all these components directly onto your local machine,  but this approach often leads to several critical bottlenecks:</p>
+<ul class="simple">
+<li><p><strong>Version Conflicts.</strong> For instance, one application might require Python 3.12, while another is only compatible with Python 3.8. Managing these conflicting requirements manually is difficult and risks breaking one project when updating another.</p></li>
+<li><p><strong>Environment Inconsistency.</strong> A program that runs perfectly on your laptop may fail on another computer or production server due to slight differences in the operating system, incompatible library versions, or missing dependencies.</p></li>
+<li><p><strong>Complex Setup Processes.</strong> Setting up a new project can be time-consuming. You may need to install databases, configure servers, and manually define file paths just to get a single application running.</p></li>
+<li><p><strong>System Clutter.</strong> Over time, your computer becomes bloated with unnecessary libraries, packages, and background services left over from abandoned projects.</p></li>
+</ul>
+<p>To overcome these challenges, developers use containerization. One of the industry-standard tools for this is <a class="reference external" href="https://www.docker.com/">Docker</a>.</p>
+</section>
+<section id="operating-principle">
+<h2>Operating Principle<a class="headerlink" href="#operating-principle" title="Link to this heading">¶</a></h2>
+<p><strong>Docker</strong> allows you to package an application along with every single dependency it needs into a single, isolated unit called a <strong>container</strong>. Instead of installing components directly into your computer’s operating system, you run the application within its own dedicated environment.</p>
+<p>A container typically includes:</p>
+<ul class="simple">
+<li><p>Software components (e.g., Python, ROS 2, or OpenCV).</p></li>
+<li><p>Configuration files: pre-set environments for both your program and its dependencies.</p></li>
+<li><p>Runtime tools: all the libraries and components necessary for the software to execute.</p></li>
+<li><p>The application itself.</p></li>
+</ul>
+<p>To avoid manually configuring a container every time you want to run it, <strong>Docker</strong> uses <code class="docutils literal notranslate"><span class="pre">images</span></code>.
+An <strong>image</strong> — serves as a read-only template used to create containers. It contains the file system, software components, and launch settings required for your application. You can create a single image and use it to launch multiple containers.</p>
+<p>You can save an image and share it with a teammate or upload it to a cloud registry. When the recipient downloads the image, they run the application in a perfectly prepared environment, virtually eliminating errors caused by differing computer settings.</p>
+<p>While Docker uses containers, it is not a full-scale Virtual Machine (VM). Unlike a VM, Docker does not require you to run a complete second operating system inside your own. Instead, it isolates the container’s processes and resources at the system level. This makes Docker containers significantly faster and much more resource-efficient than traditional virtual machines.</p>
+<p>Docker simplifies dependency management, ensures environment reproducibility, and streamlines deployment by separating your application’s environment from the host operating system.</p>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Only install Docker on your computer if you intend to create and manage your own containers.
+The <code class="docutils literal notranslate"><span class="pre">clover2</span></code> image already includes Docker. If you are working with the quadcopter using the pre-configured environment, you can skip this entire section</p>
+</div>
+<p>To proceed with the installation, ensure you have a stable internet connection and administrative privileges on your machine.</p>
+<section id="ubuntu">
+<h3>Ubuntu<a class="headerlink" href="#ubuntu" title="Link to this heading">¶</a></h3>
+<p>For detailed information, refer to the <a class="reference external" href="https://docs.docker.com/engine/install/ubuntu/">Official Docker Engine for Ubuntu documentation</a>.</p>
+<p>Follow these steps in your terminal:</p>
+<ol class="arabic simple">
+<li><p>Update package lists and install <code class="docutils literal notranslate"><span class="pre">curl</span></code>:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>curl
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code> refreshes your local package index from the configured repositories.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">curl</span></code> installs the  <code class="docutils literal notranslate"><span class="pre">curl</span></code> utility, used to transfer data via network protocols.</p></li>
+</ul>
+<ol class="arabic simple" start="2">
+<li><p>Run the official installation script:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://get.docker.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>sh
+</pre></div>
+</div>
+<p>This command downloads the official Docker installation script and pipes it directly into the shell to execute the setup with administrative rights.</p>
+<ol class="arabic simple" start="3">
+<li><p>Add your user to the docker:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">usermod</span></code> modifies user account settings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-aG</span></code> appends the user to the specified group.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$USER</span></code> automatically inserts your current username.</p></li>
+</ul>
+<p>Apply the group changes:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>newgrp<span class="w"> </span>docker
+</pre></div>
+</div>
+</section>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading">¶</a></h3>
+<p>For detailed information, refer to the <a class="reference external" href="https://docs.docker.com/desktop/setup/install/windows-install/">Official Docker Desktop for Windows documentation</a>.</p>
+<p>To run Linux containers on Windows, Docker Desktop requires <code class="docutils literal notranslate"><span class="pre">WSL</span> <span class="pre">2</span></code> (Windows Subsystem for Linux).  This is also highly recommended for working with <code class="docutils literal notranslate"><span class="pre">ROS</span> <span class="pre">2</span></code>.</p>
+<ol class="arabic simple">
+<li><p>Open PowerShell as an Administrator and run: <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span></code>. Follow the on-screen prompts and restart your computer if requested.
+Open the <code class="docutils literal notranslate"><span class="pre">Microsoft</span> <span class="pre">Store</span></code>  and search for <code class="docutils literal notranslate"><span class="pre">Ubuntu</span> <span class="pre">24.04</span></code>.</p></li>
+</ol>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/ms-ubuntu-install.webp"><img alt="ms-ubuntu-install" src="../_images/ms-ubuntu-install.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Installing Ubuntu 24.04</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="2">
+<li><p>Click <code class="docutils literal notranslate"><span class="pre">Get</span></code> and wait for the installation to finish (the button will change to <code class="docutils literal notranslate"><span class="pre">Open</span></code>).
+Restart your computer to finalize the installation.</p></li>
+</ol>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/ms-ubuntu-open.webp"><img alt="ms-ubuntu-open" src="../_images/ms-ubuntu-open.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Opening Ubuntu 24.04</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="3">
+<li><p>Launch <code class="docutils literal notranslate"><span class="pre">Ubuntu</span> <span class="pre">24.04</span></code> from the <code class="docutils literal notranslate"><span class="pre">Start</span></code> menu. On the first launch, you will be prompted to create a Linux username and a strong password. Remember this password; you will need it to execute  <code class="docutils literal notranslate"><span class="pre">sudo</span></code> (administrative) commands. Once setup is complete, you will see a command prompt ready for Linux commands.</p></li>
+</ol>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/wsl-setup-user.webp"><img alt="wsl-setup-user" src="../_images/wsl-setup-user.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Creating user in Ubuntu</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="4">
+<li><p>Get the Docker Desktop installer from <a class="reference external" href="https://docs.docker.com/desktop/release-notes/">Official Docker website</a>.</p></li>
+</ol>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/docker-windows-download.webp"><img alt="docker-windows-download" src="../_images/docker-windows-download.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Downloading Docker Desktop for Windows</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="5">
+<li><p>Run the downloaded <code class="docutils literal notranslate"><span class="pre">.exe</span></code> file.
+If the installer presents configuration options, follow the recommended settings (see figure below).</p></li>
+</ol>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/win-docker-1-step.webp"><img alt="win-docker-1-step" src="../_images/win-docker-1-step.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Configuring Docker Desktop</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="6">
+<li><p>Once the installation is complete, save your work and restart your computer if prompted. Upon the first launch, review and accept the Docker Service Agreement.</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/docker-first-run.webp"><img alt="docker-first-run" src="../_images/docker-first-run.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Docker Desktop first launch</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="7">
+<li><p>Open the <code class="docutils literal notranslate"><span class="pre">Ubuntu</span> <span class="pre">24.04</span></code> terminal via the <code class="docutils literal notranslate"><span class="pre">Start</span></code> menu.
+Grant your Linux user permission to interact with Docker by running:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<p>Refresh your current terminal session to apply the changes:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>newgrp<span class="w"> </span>docker
+</pre></div>
+</div>
+</section>
+</section>
+<section id="running-your-first-container">
+<h2>Running Your First Container<a class="headerlink" href="#running-your-first-container" title="Link to this heading">¶</a></h2>
+<p>In Docker, an <code class="docutils literal notranslate"><span class="pre">image</span></code> is the static, prepared environment, while a <code class="docutils literal notranslate"><span class="pre">container</span></code> is the active, running instance of that environment.</p>
+<p>Let’s launch a container based on the Ubuntu image. Open your terminal and run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>ubuntu
+</pre></div>
+</div>
+<p>Breakdown of the command:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span></code> tells Docker to create and start a new container from a specific image.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-it</span></code> allows you to interact with the container via your keyboard.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--rm</span></code> automatically removes the container once it stops running, keeping your system clean.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> — the name of the image to be used. If you don’t have this image locally, Docker will automatically download it from the official registry.</p></li>
+</ul>
+<p>Once the command runs, Docker will drop you directly into the container’s command line. Your prompt will change to look something like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>ubuntu
+Unable<span class="w"> </span>to<span class="w"> </span>find<span class="w"> </span>image<span class="w"> </span><span class="s1">'ubuntu:latest'</span><span class="w"> </span>locally
+latest:<span class="w"> </span>Pulling<span class="w"> </span>from<span class="w"> </span>library/ubuntu
+Digest:<span class="w"> </span>sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9
+Status:<span class="w"> </span>Downloaded<span class="w"> </span>newer<span class="w"> </span>image<span class="w"> </span><span class="k">for</span><span class="w"> </span>ubuntu:latest
+root@d994718f32d0:/#<span class="w"> </span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">root&#64;...:/#</span></code> prompt indicates that you are now operating inside the container as the <code class="docutils literal notranslate"><span class="pre">root</span></code> user (the administrative user for that specific isolated environment).</p>
+<p>To demonstrate how Docker isolates processes from your main operating system, let’s install and run <code class="docutils literal notranslate"><span class="pre">htop</span></code> — a tool used to monitor running processes and resource usage.</p>
+<p>Update the container’s package list:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>update
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">update</span></code> refreshes the list of available software within the container’s isolated environment.</p>
+<p>Install <code class="docutils literal notranslate"><span class="pre">htop</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>install<span class="w"> </span>htop<span class="w"> </span>-y
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">-y</span></code> flag automatically confirms the installation prompt.</p>
+<p>Launch <code class="docutils literal notranslate"><span class="pre">htop</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>htop
+</pre></div>
+</div>
+<p>An interactive interface will open.</p>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/htop.webp"><img alt="htop" src="../_images/htop.webp" style="width: 90%;" />
+</a>
+</figure>
+<br>
+<p>The process list only shows what is happening inside the container (such as <code class="docutils literal notranslate"><span class="pre">bash</span></code> and <code class="docutils literal notranslate"><span class="pre">htop</span></code> itself),</p>
+<p>To leave the container, simply type <code class="docutils literal notranslate"><span class="pre">exit</span></code>.</p>
+<p>Because we used the <code class="docutils literal notranslate"><span class="pre">--rm</span></code> flag when we started the container, Docker has already automatically deleted the container.</p>
+<p>You can verify that the container has been removed by checking your container history:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>ps<span class="w"> </span>-a
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">ps</span></code> displays currently running containers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-a</span></code> includes containers that have already exited or stopped.</p></li>
+</ul>
+<p>In the output, you’ll get a table roughly like this:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>-a
+CONTAINER<span class="w"> </span>ID<span class="w">   </span>IMAGE<span class="w">          </span>COMMAND<span class="w">                  </span>CREATED<span class="w">          </span>STATUS<span class="w">                    </span>PORTS<span class="w">     </span>NAMES
+</pre></div>
+</div>
+<p>Because of the <code class="docutils literal notranslate"><span class="pre">--rm</span></code> flag, your Ubuntu container will not appear in this list, confirming that Docker successfully cleaned up the environment after use.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="ROS2/Commands.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">ROS 2 Commands</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Lapin Matvey. Version: local
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Docker</a><ul>
+<li><a class="reference internal" href="#introduction">Introduction</a></li>
+<li><a class="reference internal" href="#operating-principle">Operating Principle</a></li>
+<li><a class="reference internal" href="#installation">Installation</a><ul>
+<li><a class="reference internal" href="#ubuntu">Ubuntu</a></li>
+<li><a class="reference internal" href="#windows">Windows</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#running-your-first-container">Running Your First Container</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

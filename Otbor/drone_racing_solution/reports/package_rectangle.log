@@ -1,0 +1,11 @@
+pybullet build time: Nov 14 2026 19:03:57
+track:        primacy_rectangle
+static check: PASS
+sim check:    PASS
+lap time:     4.764 s
+  tracking_err_max_m: 1.3868
+  tracking_err_mean_m: 0.6405
+  max_speed_actual: 18.182
+  min_clearance_actual_m: 0.3736
+RESULT:       PASS (4.764 s)
+report:       ../reports/package_rectangle.json

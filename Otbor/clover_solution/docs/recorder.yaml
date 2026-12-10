@@ -1,0 +1,8 @@
+fsp_bag_recorder:
+  ros__parameters:
+    output_dir: /var/lib/fsp-bag-recorder/bags
+    gazebo_world: clover2_aruco
+    gazebo_map_offset: [0.0, 0.0]
+    gazebo_map_yaw: 3.141592653589793
+    marker_name: ""
+    owner_timeout: 3.0

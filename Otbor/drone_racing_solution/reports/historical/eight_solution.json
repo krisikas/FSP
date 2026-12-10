@@ -1,0 +1,91 @@
+{
+  "track": "championship_eight",
+  "passed": true,
+  "stage_failed": null,
+  "lap_time": 7.24036589779836,
+  "static": {
+    "stage": "static",
+    "ok": true,
+    "violations": [],
+    "stats": {
+      "n_samples": 1042,
+      "dt": 0.01,
+      "duration": 10.41,
+      "max_speed": 17.960296390121677,
+      "max_acc_norm": 29.858331151781623,
+      "max_tilt_deg": 73.17109350067341,
+      "max_jerk": 73.81919191932892,
+      "gate_times": [
+        0.96,
+        1.45,
+        1.81,
+        2.25,
+        2.67,
+        3.07,
+        3.48,
+        3.92,
+        4.36,
+        4.77,
+        5.18,
+        5.6,
+        6.01,
+        6.34,
+        6.77,
+        7.21
+      ],
+      "gate_insets_m": [
+        0.66,
+        0.458,
+        0.591,
+        0.475,
+        0.611,
+        0.655,
+        0.776,
+        0.49,
+        0.784,
+        0.638,
+        0.695,
+        0.458,
+        0.596,
+        0.46,
+        0.622,
+        0.643
+      ],
+      "planned_lap_time": 7.21,
+      "min_obstacle_clearance_m": 0.2684,
+      "tail_after_last_gate": 3.2
+    }
+  },
+  "sim": {
+    "stage": "sim",
+    "ok": true,
+    "violations": [],
+    "stats": {
+      "lap_time": 7.2404,
+      "gate_times": [
+        0.9519,
+        1.446,
+        1.8203,
+        2.2612,
+        2.6745,
+        3.0629,
+        3.4884,
+        3.9395,
+        4.3883,
+        4.8013,
+        5.1981,
+        5.6292,
+        6.0191,
+        6.4203,
+        6.8034,
+        7.2404
+      ],
+      "steps": 1739,
+      "sim_time": 7.242,
+      "max_speed_actual": 17.648,
+      "tracking_err_mean_m": 0.3179,
+      "tracking_err_max_m": 0.8617,
+      "min_clearance_actual_m": 0.1465
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "track": "primacy_rectangle",
+  "passed": true,
+  "stage_failed": null,
+  "lap_time": 4.763672118652383,
+  "static": {
+    "stage": "static",
+    "ok": true,
+    "violations": [],
+    "stats": {
+      "n_samples": 575,
+      "dt": 0.01,
+      "duration": 5.74,
+      "max_speed": 17.793446484846502,
+      "max_acc_norm": 29.928250147429036,
+      "max_tilt_deg": 71.58389356227059,
+      "max_jerk": 80.66311543847215,
+      "gate_times": [
+        1.18,
+        1.66,
+        2.3,
+        2.7,
+        3.32,
+        3.78,
+        4.38,
+        4.77
+      ],
+      "gate_insets_m": [
+        0.861,
+        0.836,
+        0.694,
+        0.471,
+        0.715,
+        0.677,
+        0.64,
+        0.64
+      ],
+      "planned_lap_time": 4.77,
+      "min_obstacle_clearance_m": 0.3855,
+      "tail_after_last_gate": 0.97
+    }
+  },
+  "sim": {
+    "stage": "sim",
+    "ok": true,
+    "violations": [],
+    "stats": {
+      "lap_time": 4.7637,
+      "gate_times": [
+        1.2431,
+        1.7256,
+        2.3872,
+        2.7649,
+        3.3454,
+        3.8095,
+        4.3835,
+        4.7637
+      ],
+      "steps": 1145,
+      "sim_time": 4.767,
+      "max_speed_actual": 18.182,
+      "tracking_err_mean_m": 0.6405,
+      "tracking_err_max_m": 1.3868,
+      "min_clearance_actual_m": 0.3736
+    }
+  }
+}

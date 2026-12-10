@@ -1,0 +1,653 @@
+<!doctype html>
+<html class="no-js" lang="ru" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Алфавитный указатель" href="../genindex.html"><link rel="search" title="Поиск" href="../search.html"><link rel="next" title="Симуляция" href="../Simulator.html"><link rel="prev" title="Команды ROS 2" href="ROS2/Commands.html">
+
+    <link rel="shortcut icon" href="../_static/coex.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Docker - документация clover2</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #fb4616;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #fb4616;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #fb4616;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">документация clover2 </div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Поиск" name="q" aria-label="Поиск">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Assembly.html">Сборка</a><input aria-label="Toggle navigation of Сборка" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Assembly/Clover5.html">Клевер 5 КОД</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Assembly/Clover5Dev.html">Клевер 5 ДЕВ</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Assembly/Clover5FPV.html">Клевер 5 ФПВ</a><input aria-label="Toggle navigation of Клевер 5 ФПВ" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware.html">Прошивка</a><input aria-label="Toggle navigation of Прошивка" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware/FirmwareBetaflight.html">Прошивка на Betaflight</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware/FirmwarePX4.html">Возврат на PX4</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Assembly/Clover5FPV/BetaflightSetup.html">Настройка</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Assembly/Clover5FPV/Radio.html">Настройка радиоаппаратуры</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Setup.html">Настройка</a><input aria-label="Toggle navigation of Настройка" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Setup/QGC.html">Полетный контроллер</a><input aria-label="Toggle navigation of Полетный контроллер" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Calibration.html">Калибровка датчиков</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Radio.html">Настройка аппаратуры управления</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Modes.html">Полетные режимы</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/QGC/Power.html">Настройка питания</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Setup/RPi.html">Raspberry Pi</a><input aria-label="Toggle navigation of Raspberry Pi" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/DroneConnection.html">Подключение к квадрокоптеру</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/ArucoMap.html">Создание карты маркеров</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/DroneSettings.html">Настройки квадрокоптера</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Setup/RPi/WifiNetworkManager.html">Подключение к Wi-Fi</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Programming.html">Программирование</a><input aria-label="Toggle navigation of Программирование" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Programming/Frames.html">Системы координат</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Programming/AutonomousFlight.html">Автономный полет</a><input aria-label="Toggle navigation of Автономный полет" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Flight.html">Полет</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/LED.html">LED-лента</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Camera.html">Камера</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Display.html">Дисплей</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../AdditionalEquipment.html">Дополнительное оборудование</a><input aria-label="Toggle navigation of Дополнительное оборудование" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../AdditionalEquipment/ThermalCamera.html">Тепловизионная камера</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../AdditionalEquipment/RPLidar.html">Лидар</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../AdditionalEquipment/Hailo.html">Нейронный ускоритель Hailo-8L (AI HAT+)</a><input aria-label="Toggle navigation of Нейронный ускоритель Hailo-8L (AI HAT+)" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../AdditionalEquipment/Hailo/HailoModel.html">Перевод YOLOv8 в HEF</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../UsefulInformation.html">Полезная информация</a><input aria-label="Toggle navigation of Полезная информация" checked="" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="YAML.html">YAML</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ROS2.html">ROS 2</a><input aria-label="Toggle navigation of ROS 2" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="ROS2/Nodes.html">Ноды</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ROS2/Commands.html">Команды ROS 2</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Docker</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Simulator.html">Симуляция</a><input aria-label="Toggle navigation of Симуляция" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Simulator/Installation.html">Установка</a><input aria-label="Toggle navigation of Установка" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/DevContainer.html">Dev Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/VmWare.html">VMware Workstation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/UTM.html">UTM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Simulator/Usage.html">Использование</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../AboutProject.html">О проекте clover2</a><input aria-label="Toggle navigation of О проекте clover2" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../AboutProject/DockerUsage.html">Docker в проекте clover2</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../AboutProject/PackageDescription.html">Описание пакетов clover2</a><input aria-label="Toggle navigation of Описание пакетов clover2" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../AboutProject/PackageDescription/Clover2Bringup.html">clover2_bringup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../AboutProject/PackageDescription/Clover2Common.html">clover2_common</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../AboutProject/PackageDescription/Clover2HTTP.html">clover2_http</a><input aria-label="Toggle navigation of clover2_http" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../AboutProject/PackageDescription/Clover2HTTP/RosSupport.html"><code class="docutils literal notranslate"><span class="pre">ros_support</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../AboutProject/PackageDescription/Clover2HTTP/MapServer.html"><code class="docutils literal notranslate"><span class="pre">map_server</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../AboutProject/PackageDescription/Clover2HTTP/SettingsServer.html"><code class="docutils literal notranslate"><span class="pre">settings_server</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+<div class="sidebar-tree">
+    <p class="caption" role="heading">
+        <span class="caption-text">Язык</span>
+    </p>
+    <ul><li class="toctree-l1 current current-page">
+            <a class="reference internal" href="#">Русский</a>
+        </li><li class="toctree-l1">
+            <a class="reference internal" href="../../en/UsefulInformation/Docker.html">English</a>
+        </li></ul>
+</div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/klever-coex/clover2/blob/master/docs/ru/UsefulInformation/Docker.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/klever-coex/clover2/edit/master/docs/ru/UsefulInformation/Docker.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="docker">
+<h1>Docker<a class="headerlink" href="#docker" title="Ссылка на этот заголовок">¶</a></h1>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/docker-logo.webp"><img alt="Docker" src="../_images/docker-logo.webp" style="width: 90%;" />
+</a>
+</figure>
+<br>
+<section id="id1">
+<h2>Введение<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h2>
+<p>При разработке любых приложений, будь то веб-сайт, бэкенд или алгоритм для робота, часто приходится использовать дополнительные компоненты (зависимости): библиотеки, программные пакеты и файлы настроек.</p>
+<p>Вы можете установить все необходимые компоненты непосредственно на компьютер. Однако такой подход может вызвать несколько проблем:</p>
+<ul class="simple">
+<li><p><strong>Конфликт версий.</strong> Например, одна программа требует Python 3.12, а другая работает только с Python 3.8. Вам придется устанавливать и выбирать разные версии, настраивать окружение и следить, чтобы изменения в одном проекте не нарушали работу другого.</p></li>
+<li><p><strong>Различия между компьютерами.</strong> Программа работает на вашем компьютере, но после переноса на другой компьютер или сервер выдает ошибки. Причиной могут быть другая операционная система, несовместимые версии библиотек или отсутствующие файлы.</p></li>
+<li><p><strong>Сложная установка.</strong> Для запуска проекта может потребоваться установить базы данных, настроить сервер, установить библиотеки и указать пути к файлам. Подготовка окружения может занять много времени.</p></li>
+<li><p><strong>Захламление системы.</strong> После работы над несколькими проектами в системе могут остаться ненужные библиотеки, пакеты и службы.</p></li>
+</ul>
+<p>Чтобы решить эти проблемы, используют контейнеризацию. Один из самых распространенных инструментов для нее — <a class="reference external" href="https://www.docker.com/">Docker</a>.</p>
+</section>
+<section id="id2">
+<h2>Принцип работы<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p><strong>Docker</strong> позволяет упаковать приложение вместе с необходимыми зависимостями в контейнер. Вместо того чтобы устанавливать все компоненты непосредственно в операционной системе компьютера, вы запускаете приложение в отдельном окружении.</p>
+<p>В контейнере могут находиться:</p>
+<ul class="simple">
+<li><p>Программные компоненты, например, нужные версии Python, ROS 2 и OpenCV.</p></li>
+<li><p>Файлы настроек. Вы можете преднастроить как вашу программу, так и ее зависимости.</p></li>
+<li><p>Средства запуска: библиотеки и другие компоненты, необходимые для работы программы.</p></li>
+<li><p>Сама программа.</p></li>
+</ul>
+<p>Чтобы не настраивать контейнер вручную при каждом запуске, <strong>Docker</strong> использует образы (<code class="docutils literal notranslate"><span class="pre">images</span></code>).
+<strong>Образ</strong> — это шаблон, по которому Docker создает контейнеры. Образ содержит файловую систему, необходимые программные компоненты и настройки запуска. Вы можете создать один образ и использовать его для запуска нескольких контейнеров.</p>
+<p>Вы также можете сохранить образ и передать его другому разработчику или разместить в интернете. Получатель скачает образ и запустит приложение в подготовленном окружении. Это уменьшает вероятность ошибок, связанных с различиями в настройках компьютеров.</p>
+<p>Docker использует контейнеры, но не является полноценной виртуальной машиной. Docker не запускает вторую операционную систему внутри вашей в отличие от виртуальной машины. При этом Docker изолирует процессы и другие ресурсы контейнера. Благодаря этому контейнеры обычно требуют меньше ресурсов, чем виртуальные машины.</p>
+<p>Docker помогает управлять зависимостями, воспроизводить окружение и упрощать запуск программ на разных компьютерах. Он отделяет окружение программы от основной операционной системы и позволяет запускать ее вместе с необходимыми компонентами.</p>
+</section>
+<section id="id3">
+<h2>Установка<a class="headerlink" href="#id3" title="Ссылка на этот заголовок">¶</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Предупреждение</p>
+<p>Устанавливайте Docker на свой компьютер, только если планируете самостоятельно создавать и запускать контейнеры.
+Образ <code class="docutils literal notranslate"><span class="pre">clover2</span></code> уже содержит Docker. Если вы работаете с квадрокоптером и используете подготовленное окружение, пропустите этот раздел.</p>
+</div>
+<p>Для установки Docker вам потребуется подключение к интернету и учетная запись с правами администратора.</p>
+<section id="linux">
+<h3>Linux<a class="headerlink" href="#linux" title="Ссылка на этот заголовок">¶</a></h3>
+<div class="admonition important">
+<p class="admonition-title">Важно</p>
+<p>На Linux рекоменднуется использовать Docker Engine, а не Docker Desktop.</p>
+</div>
+<p>Способ установки зависит от дистрибутива: воспользуйтесь <a class="reference external" href="https://docs.docker.com/engine/install/">инструкцией по установке Docker Engine</a> для вашей системы или документацией вашего дистрибутива.</p>
+<p>Ниже приведён пример установки для Ubuntu и Debian. Для других дистрибутивов, например Arch Linux, способ установки будут отличаться.</p>
+<p>Откройте терминал и выполните следующие команды.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>curl
+</pre></div>
+</div>
+<p>Команда <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">update</span></code> обновляет список пакетов из подключенных репозиториев.
+Команда <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">curl</span></code> устанавливает утилиту <code class="docutils literal notranslate"><span class="pre">curl</span></code>, которая позволяет получать данные по сети.</p>
+<ol class="arabic simple" start="2">
+<li><p>Запустите скрипт установки:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://get.docker.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>sh
+</pre></div>
+</div>
+<p>Команда скачивает официальный установочный скрипт Docker и передает его оболочке <code class="docutils literal notranslate"><span class="pre">sh</span></code> для выполнения с правами администратора.</p>
+<ol class="arabic simple" start="3">
+<li><p>Добавьте текущего пользователя в группу docker:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<p>Здесь <code class="docutils literal notranslate"><span class="pre">usermod</span></code> изменяет настройки учетной записи, параметр <code class="docutils literal notranslate"><span class="pre">-aG</span></code> добавляет пользователя в дополнительную группу, а <code class="docutils literal notranslate"><span class="pre">$USER</span></code> обозначает имя текущего пользователя.</p>
+<p>Затем выполните команду:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>newgrp<span class="w"> </span>docker
+</pre></div>
+</div>
+</section>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Ссылка на этот заголовок">¶</a></h3>
+<p>Официальная инструкция по установке: <a class="reference external" href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop для Windows</a>.</p>
+<p>Для работы Docker Desktop с Linux-контейнерами в Windows используйте <code class="docutils literal notranslate"><span class="pre">WSL</span> <span class="pre">2</span></code> — подсистему Windows для запуска Linux. Она также пригодится для работы с <code class="docutils literal notranslate"><span class="pre">ROS</span> <span class="pre">2</span></code>.</p>
+<ol class="arabic simple">
+<li><p>Если <code class="docutils literal notranslate"><span class="pre">WSL</span> <span class="pre">2</span></code> еще не установлен, откройте <code class="docutils literal notranslate"><span class="pre">PowerShell</span></code> от имени администратора и выполните <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span></code>. Следуйте инструкциям системы и перезагрузите компьютер, если Windows предложит это сделать.
+Затем откройте приложение <code class="docutils literal notranslate"><span class="pre">Microsoft</span> <span class="pre">Store</span></code> и найдите приложение <code class="docutils literal notranslate"><span class="pre">Ubuntu</span> <span class="pre">24.04</span></code>.</p></li>
+</ol>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/ms-ubuntu-install.webp"><img alt="ms-ubuntu-install" src="../_images/ms-ubuntu-install.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Установка Ubuntu 24.04 из Microsoft Store</span><a class="headerlink" href="#id5" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="2">
+<li><p>Нажмите <code class="docutils literal notranslate"><span class="pre">Получить</span></code>, чтобы начать установку. Дождитесь ее завершения: кнопка <code class="docutils literal notranslate"><span class="pre">Получить</span></code> сменится на <code class="docutils literal notranslate"><span class="pre">Открыть</span></code>.
+Перезагрузите компьютер, чтобы применить установку новой программы.</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/ms-ubuntu-open.webp"><img alt="ms-ubuntu-open" src="../_images/ms-ubuntu-open.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Запуск установленной Ubuntu 24.04</span><a class="headerlink" href="#id6" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="3">
+<li><p>Откройте <code class="docutils literal notranslate"><span class="pre">Ubuntu</span> <span class="pre">24.04</span></code> через меню <code class="docutils literal notranslate"><span class="pre">Пуск</span></code>. При первом запуске система предложит создать учетную запись Linux. Укажите имя пользователя и надежный пароль. Запомните пароль: он понадобится для выполнения команд с <code class="docutils literal notranslate"><span class="pre">sudo</span></code>. После настройки вы увидите приглашение командной строки с именем пользователя и компьютера. Теперь вы можете выполнять команды Linux в Ubuntu.</p></li>
+</ol>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/wsl-setup-user.webp"><img alt="wsl-setup-user" src="../_images/wsl-setup-user.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Создание пользователя в Ubuntu под WSL 2</span><a class="headerlink" href="#id7" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="4">
+<li><p>Скачайте Docker Desktop с <a class="reference external" href="https://docs.docker.com/desktop/release-notes/">официальной страницы</a>.</p></li>
+</ol>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../_images/docker-windows-download.webp"><img alt="docker-windows-download" src="../_images/docker-windows-download.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Загрузка Docker Desktop для Windows</span><a class="headerlink" href="#id8" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="5">
+<li><p>Запустите скачанный установщик, дважды нажав на файл в папке загрузки.
+Если установщик предлагает выбрать параметры установки, следуйте настройкам, указанным на рисунке ниже.</p></li>
+</ol>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../_images/win-docker-1-step.webp"><img alt="win-docker-1-step" src="../_images/win-docker-1-step.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Настройки установки Docker Desktop</span><a class="headerlink" href="#id9" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="6">
+<li><p>Дождитесь завершения установки. Если установщик предложит перезагрузить компьютер, сохраните открытые файлы и перезагрузите систему. При первом запуске ознакомьтесь с условиями использования и подтвердите согласие.</p></li>
+</ol>
+<figure class="align-center" id="id10">
+<a class="reference internal image-reference" href="../_images/docker-first-run.webp"><img alt="docker-first-run" src="../_images/docker-first-run.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Первый запуск Docker Desktop</span><a class="headerlink" href="#id10" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="7">
+<li><p>Откройте <code class="docutils literal notranslate"><span class="pre">Ubuntu</span> <span class="pre">24.04</span></code> через меню <code class="docutils literal notranslate"><span class="pre">Пуск</span></code>.
+В командной строке Ubuntu выполните команду:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>docker<span class="w"> </span><span class="nv">$USER</span>
+</pre></div>
+</div>
+<p>Команда добавляет текущего пользователя в группу <code class="docutils literal notranslate"><span class="pre">docker</span></code>. Чтобы применить изменение в текущем терминале, выполните:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>newgrp<span class="w"> </span>docker
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id4">
+<h2>Запуск первого контейнера<a class="headerlink" href="#id4" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Docker создает контейнеры на основе образов (<code class="docutils literal notranslate"><span class="pre">images</span></code>). Образ содержит подготовленное окружение, а контейнер — это запущенный экземпляр этого окружения.</p>
+<p>Запустим контейнер на основе образа Ubuntu. Откройте терминал и выполните:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>ubuntu
+</pre></div>
+</div>
+<p>Команда содержит несколько параметров:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">run</span></code> создает контейнер на основе указанного образа и запускает его.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-it</span></code> позволяет сохранять стандартный ввод открытым.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--rm</span></code> автоматически удаляет контейнер после завершения его работы.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> — имя образа, на основе которого Docker создает контейнер.
+Если образа Ubuntu еще нет на компьютере, Docker скачает его из реестра образов.</p></li>
+</ul>
+<p>После запуска вы окажетесь внутри контейнера и сможете выполнять команды Linux. Приглашение командной строки будет выглядеть примерно так:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>ubuntu
+Unable<span class="w"> </span>to<span class="w"> </span>find<span class="w"> </span>image<span class="w"> </span><span class="s1">'ubuntu:latest'</span><span class="w"> </span>locally
+latest:<span class="w"> </span>Pulling<span class="w"> </span>from<span class="w"> </span>library/ubuntu
+Digest:<span class="w"> </span>sha256:d1e2e92c075e5ca139d51a140fff46f84315c0fdce203eab2807c7e495eff4f9
+Status:<span class="w"> </span>Downloaded<span class="w"> </span>newer<span class="w"> </span>image<span class="w"> </span><span class="k">for</span><span class="w"> </span>ubuntu:latest
+root@d994718f32d0:/#<span class="w"> </span>
+</pre></div>
+</div>
+<p>Строка <code class="docutils literal notranslate"><span class="pre">root&#64;...:/#</span></code> означает, что вы находитесь внутри контейнера и работаете от имени пользователя <code class="docutils literal notranslate"><span class="pre">root</span></code>. Это пользователь с административными правами внутри контейнера.</p>
+<p>Проверим, как Docker изолирует процессы контейнера от основной системы.
+Для этого установим утилиту <code class="docutils literal notranslate"><span class="pre">htop</span></code>, которая отображает работающие процессы и использование ресурсов.</p>
+<p>Сначала обновите список пакетов внутри контейнера:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>update
+</pre></div>
+</div>
+<p>Команда <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">update</span></code> обновляет список доступных пакетов. Выполняйте ее внутри контейнера, после появления <code class="docutils literal notranslate"><span class="pre">root&#64;...:/#</span></code>.</p>
+<p>Установите <code class="docutils literal notranslate"><span class="pre">htop</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>install<span class="w"> </span>htop<span class="w"> </span>-y
+</pre></div>
+</div>
+<p>Параметр <code class="docutils literal notranslate"><span class="pre">-y</span></code> автоматически подтверждает запрос на установку пакета.</p>
+<p>Запустите программу:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>htop
+</pre></div>
+</div>
+<p>Откроется интерфейс со списком процессов, доступных внутри контейнера.</p>
+<figure class="align-center" id="id11">
+<a class="reference internal image-reference" href="../_images/htop.webp"><img alt="htop" src="../_images/htop.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Просмотр процессов в контейнере с помощью htop</span><a class="headerlink" href="#id11" title="Ссылка на это изображение">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<p>В списке вы увидите процессы, доступные контейнеру, в том числе оболочку <code class="docutils literal notranslate"><span class="pre">bash</span></code> и запущенную программу <code class="docutils literal notranslate"><span class="pre">htop</span></code>.</p>
+<p>Чтобы выйти из контейнера, выполните команду <code class="docutils literal notranslate"><span class="pre">exit</span></code>.</p>
+<p>Поскольку контейнер был запущен с параметром  <code class="docutils literal notranslate"><span class="pre">--rm</span></code>, Docker удалит его после завершения работы.</p>
+<p>Проверьте список контейнеров:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>ps<span class="w"> </span>-a
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">ps</span></code> отображает запущенные контейнеры.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-a</span></code> добавляет в список контейнеры, которые уже завершили работу.</p></li>
+</ul>
+<p>В выводе вы можете увидеть таблицу примерно такого вида:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>docker<span class="w"> </span>ps<span class="w"> </span>-a
+CONTAINER<span class="w"> </span>ID<span class="w">   </span>IMAGE<span class="w">          </span>COMMAND<span class="w">                  </span>CREATED<span class="w">          </span>STATUS<span class="w">                    </span>PORTS<span class="w">     </span>NAMES
+</pre></div>
+</div>
+<p>Контейнер <code class="docutils literal notranslate"><span class="pre">Ubuntu</span></code>, который вы запустили с параметром <code class="docutils literal notranslate"><span class="pre">--rm</span></code>, в этом списке не появится: Docker удалил его после команды <code class="docutils literal notranslate"><span class="pre">exit</span></code>. Если в системе работают другие контейнеры или сохранились контейнеры от предыдущих запусков, они останутся в списке.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../Simulator.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Симуляция</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="ROS2/Commands.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Команды ROS 2</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Lapin Matvey. Version: local
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Docker</a><ul>
+<li><a class="reference internal" href="#id1">Введение</a></li>
+<li><a class="reference internal" href="#id2">Принцип работы</a></li>
+<li><a class="reference internal" href="#id3">Установка</a><ul>
+<li><a class="reference internal" href="#linux">Linux</a></li>
+<li><a class="reference internal" href="#windows">Windows</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">Запуск первого контейнера</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=372fde1a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>

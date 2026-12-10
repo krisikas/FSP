@@ -1,0 +1,9 @@
+{
+  "source_sha256": "07b34733423acfb407324abda20e0c5ba2da0b288fa9107d807888a6eeefd7bd",
+  "commented_sha256": "c1b33181106df377e248a3ee99aede4504eb8696e677ad12966e0e8dcff7268e",
+  "ast_identical": true,
+  "comment_anchors_used": 102,
+  "unmatched_anchors": [],
+  "upstream_commit": "a64f4e439f7320442f8c5f79759f0827982647b6",
+  "upstream_files_verified": 32
+}

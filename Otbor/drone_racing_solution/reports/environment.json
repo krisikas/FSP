@@ -1,0 +1,31 @@
+{
+  "python": "3.12.3 (main, Jul  5 2026, 10:52:23) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "packages": {
+    "shellingham": "1.5.4",
+    "markdown-it-py": "4.3.0",
+    "kiwisolver": "1.5.1",
+    "packaging": "26.3",
+    "Pygments": "2.21.0",
+    "rich": "15.0.0",
+    "pydantic": "2.14.3",
+    "numpy": "2.5.4",
+    "annotated-doc": "0.0.6",
+    "pydantic_core": "2.50.4",
+    "pillow": "13.0.0",
+    "contourpy": "1.4.0",
+    "typing-inspection": "0.4.5",
+    "mdurl": "0.1.2",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.11.2",
+    "cycler": "0.12.1",
+    "annotated-types": "0.8.0",
+    "fonttools": "4.68.0",
+    "tzdata": "2026.6",
+    "typer": "0.29.1",
+    "typing_extensions": "4.16.0",
+    "python-dateutil": "4.0.0",
+    "pyparsing": "3.3.3",
+    "pybullet": "3.2.7",
+    "scipy": "1.18.1"
+  }
+}

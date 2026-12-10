@@ -1,0 +1,16 @@
+{
+  "assembled_date": "2026-12-10",
+  "annotated_ast_matches_original": true,
+  "original_matches_latest_solution": true,
+  "all_python_sources_compile": true,
+  "unchanged_upstream_files": 32,
+  "upstream_commit": "a64f4e439f7320442f8c5f79759f0827982647b6",
+  "candidate_zip_crc_passed": true,
+  "executed_from_extracted_archive": true,
+  "runtime_task": "primacy/rectangle",
+  "runtime_passed": true,
+  "runtime_lap_time": 4.763672118652383,
+  "runtime_report": "package_rectangle.json",
+  "clean_dependency_install_tested": false,
+  "gui_executed": false
+}

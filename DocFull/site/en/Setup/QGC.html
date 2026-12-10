@@ -1,0 +1,561 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Sensor Calibration Guide" href="QGC/Calibration.html"><link rel="prev" title="Setup Guide" href="../Setup.html">
+
+    <link rel="shortcut icon" href="../_static/coex.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Flight Controller - clover2 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #eeffcc;
+  --color-code-foreground: black;
+  --color-brand-primary: #fb4616;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #fb4616;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #fb4616;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">clover2  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Assembly.html">Assembly Guide</a><input aria-label="Toggle navigation of Assembly Guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Assembly/Clover5.html">Klever 5 CODE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Assembly/Clover5Dev.html">Klever 5 DEV</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Assembly/Clover5FPV.html">Klever 5 FPV</a><input aria-label="Toggle navigation of Klever 5 FPV" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware.html">Firmware</a><input aria-label="Toggle navigation of Firmware" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware/FirmwareBetaflight.html">Flashing Betaflight</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../Assembly/Clover5FPV/Firmware/FirmwarePX4.html">Switching to PX4</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../Assembly/Clover5FPV/BetaflightSetup.html">Setup Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Assembly/Clover5FPV/Radio.html">Radio Controller Setup Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../Setup.html">Setup Guide</a><input aria-label="Toggle navigation of Setup Guide" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">Flight Controller</a><input aria-label="Toggle navigation of Flight Controller" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="QGC/Calibration.html">Sensor Calibration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="QGC/Radio.html">Radio Controller Setup Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="QGC/Modes.html">Flight Mode Configuration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="QGC/Power.html">Power System Configuration Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="RPi.html">Raspberry Pi</a><input aria-label="Toggle navigation of Raspberry Pi" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="RPi/DroneConnection.html">How to Connect to Your Quadcopter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RPi/ArucoMap.html">How to Create a Marker Map</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RPi/DroneSettings.html">How to Configure Your Quadcopter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="RPi/WifiNetworkManager.html">Wi-Fi Configuration Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Programming.html">Programming Guide</a><input aria-label="Toggle navigation of Programming Guide" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Programming/Frames.html">Coordinate Systems</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Programming/AutonomousFlight.html">Autonomous Flight: How to Program Your Quadcopter</a><input aria-label="Toggle navigation of Autonomous Flight: How to Program Your Quadcopter" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Flight.html">Flight</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/LED.html">LED strip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Camera.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Programming/AutonomousFlight/Display.html">Display</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Simulator.html">Simulator</a><input aria-label="Toggle navigation of Simulator" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Simulator/Installation.html">Simulator Installation Guide</a><input aria-label="Toggle navigation of Simulator Installation Guide" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/DevContainer.html">Dev Container</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/VmWare.html">VMware Workstation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Simulator/Installation/UTM.html">UTM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../Simulator/Usage.html">Simulator Usage Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../AdditionalEquipment.html">Additional Equipment</a><input aria-label="Toggle navigation of Additional Equipment" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../AdditionalEquipment/ThermalCamera.html">Thermal Imaging Camera User Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../AdditionalEquipment/RPLidar.html">LiDAR User Guide</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../AdditionalEquipment/Hailo.html">Hailo-8L (AI HAT+) Neural Accelerator</a><input aria-label="Toggle navigation of Hailo-8L (AI HAT+) Neural Accelerator" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../AdditionalEquipment/Hailo/HailoModel.html">How to Convert YOLOv8 to HEF</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../UsefulInformation.html">Useful Information</a><input aria-label="Toggle navigation of Useful Information" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../UsefulInformation/YAML.html">YAML</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../UsefulInformation/ROS2.html">ROS 2</a><input aria-label="Toggle navigation of ROS 2" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../UsefulInformation/ROS2/Nodes.html">Nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../UsefulInformation/ROS2/Commands.html">ROS 2 Commands</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../UsefulInformation/Docker.html">Docker</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+<div class="sidebar-tree">
+    <p class="caption" role="heading">
+        <span class="caption-text">Language</span>
+    </p>
+    <ul><li class="toctree-l1 current current-page">
+            <a class="reference internal" href="#">English</a>
+        </li><li class="toctree-l1">
+            <a class="reference internal" href="../../ru/Setup/QGC.html">Русский</a>
+        </li></ul>
+</div>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/klever-coex/clover2/blob/master/docs/en/Setup/QGC.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/klever-coex/clover2/edit/master/docs/en/Setup/QGC.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="flight-controller">
+<h1>Flight Controller<a class="headerlink" href="#flight-controller" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+</div>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/qgc.webp"><img alt="QGroundControl" src="../_images/qgc.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">QGroundControl</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<section id="how-to-install-qgroundcontrol">
+<h2>How to Install QGroundControl<a class="headerlink" href="#how-to-install-qgroundcontrol" title="Link to this heading">¶</a></h2>
+<p>QGroundControl (QGC) is the essential software used to flash, configure, and calibrate your flight controller.</p>
+<p>Visit the <a class="reference external" href="https://github.com/mavlink/QGroundControl/releases/tag/v5.1.4">QGroundControl v5.1.4 release page</a> and download the installer compatible with your operating system (Windows, Linux, or macOS).</p>
+<p>Run the installer. If the installer prompts you to install additional drivers, ensure you accept them to allow proper communication with the flight controller.</p>
+<p>For more in-depth information, refer to the official  <a class="reference external" href="https://docs.qgroundcontrol.com/">QGroundControl User Guide</a>.</p>
+</section>
+<section id="how-to-upload-firmware">
+<h2>How to Upload Firmware<a class="headerlink" href="#how-to-upload-firmware" title="Link to this heading">¶</a></h2>
+<p>Before configuring your quadcopter, flash the latest stable firmware to the flight controller.</p>
+<p>Download the stable PX4 1.16.1 firmware for MicoAir H743 V2: <a class="reference download internal" download="" href="../_downloads/0820e34173fa9a4cb995b5b9dd60befe/micoair_h743-v2_default.px4"><span class="xref download myst">micoair_h743-v2_default.px4</span></a></p>
+<p>Flashing Steps:</p>
+<ol class="arabic simple">
+<li><p>Ensure the flight controller is disconnected from your computer.</p></li>
+<li><p>Open the QGroundControl application.</p></li>
+<li><p>Go to the <code class="docutils literal notranslate"><span class="pre">Vehicle</span> <span class="pre">Configuration</span></code> panel and select the <code class="docutils literal notranslate"><span class="pre">Firmware</span></code> menu.</p></li>
+<li><p>Plug the flight controller into your computer using a USB cable.</p></li>
+<li><p>In the QGC menu, select the corresponding serial port for your flight controller.</p></li>
+<li><p>QGC will prompt you to enter bootloader mode. To do this, disconnect the USB cable and reconnect it.</p></li>
+</ol>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/qgc-port-apply.webp"><img alt="Переподключение полётного контроллера для загрузки прошивки" src="../_images/qgc-port-apply.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Flight Controller Reboot</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="8">
+<li><p>Once QGC detects the controller, a window will appear. Select <code class="docutils literal notranslate"><span class="pre">PX4</span> <span class="pre">Flight</span> <span class="pre">Stack</span></code>.</p></li>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">Advanced</span> <span class="pre">settings</span></code>.</p></li>
+<li><p>From the drop-down menu, select <code class="docutils literal notranslate"><span class="pre">Custom</span> <span class="pre">firmware</span> <span class="pre">file...</span></code>. Click <code class="docutils literal notranslate"><span class="pre">OK</span></code>.</p></li>
+</ol>
+<figure class="align-center" id="id3">
+<a class="reference internal image-reference" href="../_images/qgc-firmware.webp"><img alt="Загрузка прошивки в QGroundControl" src="../_images/qgc-firmware.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Firmware Uploaded to QGroundControl</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<ol class="arabic simple" start="11">
+<li><p>Select the <code class="docutils literal notranslate"><span class="pre">micoair_h743-v2_default.px4</span></code> file you previously downloaded.</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not disconnect the flight controller during the upload process. Interrupting this step may damage the firmware.</p>
+</div>
+<p>Wait for the upload to finish and for the flight controller to reboot automatically.</p>
+</section>
+<section id="post-installation-configuration">
+<h2>Post-Installation Configuration<a class="headerlink" href="#post-installation-configuration" title="Link to this heading">¶</a></h2>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/qgc-requires-setup.webp"><img alt="Обзор настроек QGroundControl" src="../_images/qgc-requires-setup.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">QGroundControl Configuration</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<p>Once the firmware is installed, you must configure the following sections in order:</p>
+<ol class="arabic simple">
+<li><p><em>Airframe</em>. Define your frame geometry.</p></li>
+<li><p><em>Radio</em>. Set up your control equipment.</p></li>
+<li><p><em>Sensors</em>. Calibrate all onboard sensors.</p></li>
+<li><p><em>Flight Modes</em>. Define your flight control profiles.</p></li>
+</ol>
+<section id="frame-configuration">
+<h3>Frame Configuration<a class="headerlink" href="#frame-configuration" title="Link to this heading">¶</a></h3>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/qgc-frame-apply.webp"><img alt="Выбор рамы в QGroundControl" src="../_images/qgc-frame-apply.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Frame Geometry Configuration in QGroundControl</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<p>Setting the correct airframe ensures the flight controller understands how to apply motor outputs.</p>
+<ol class="arabic simple">
+<li><p>Navigate to the <code class="docutils literal notranslate"><span class="pre">Vehicle</span> <span class="pre">Configuration</span></code> panel.</p></li>
+<li><p>Select the <code class="docutils literal notranslate"><span class="pre">Airframe</span></code> menu.</p></li>
+<li><p>Choose <code class="docutils literal notranslate"><span class="pre">Quadrotor</span> <span class="pre">X</span></code> as the frame type.</p></li>
+<li><p>Choose <code class="docutils literal notranslate"><span class="pre">Generic</span> <span class="pre">Quadcopter</span></code> as the subtype.</p></li>
+<li><p>Scroll to the top of the list and click <code class="docutils literal notranslate"><span class="pre">Apply</span></code> and <code class="docutils literal notranslate"><span class="pre">Restart</span></code>.</p></li>
+<li><p>Confirm the settings by clicking <code class="docutils literal notranslate"><span class="pre">Apply</span></code>.</p></li>
+<li><p>Wait for the flight controller to complete the configuration and reboot.</p></li>
+</ol>
+</section>
+<section id="parameter-configuration">
+<h3>Parameter Configuration<a class="headerlink" href="#parameter-configuration" title="Link to this heading">¶</a></h3>
+<p>Parameters fine-tune how the flight controller behaves.</p>
+<ol class="arabic simple">
+<li><p>Go to the <code class="docutils literal notranslate"><span class="pre">Vehicle</span> <span class="pre">Configuration</span></code> panel and select the <code class="docutils literal notranslate"><span class="pre">Parameters</span></code> menu.</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">Search</span></code> field to locate specific parameters.</p></li>
+<li><p>Enter the required values.</p></li>
+<li><p>You must click <code class="docutils literal notranslate"><span class="pre">Save</span></code> after changing each parameter to ensure the change is applied.</p></li>
+</ol>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/qgc-parameters.webp"><img alt="Параметры QGroundControl" src="../_images/qgc-parameters.webp" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">QGroundControl Parameters</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<br>
+<p>If changes do not take effect, go to the <code class="docutils literal notranslate"><span class="pre">Tools</span></code> menu and select <code class="docutils literal notranslate"><span class="pre">Reboot</span> <span class="pre">vehicle</span></code>.</p>
+<p>To save time and ensure accuracy, you can load a pre-configured parameter file:</p>
+<ol class="arabic simple">
+<li><p>Navigate to the <code class="docutils literal notranslate"><span class="pre">Parameters</span></code> menu.</p></li>
+<li><p>Click <code class="docutils literal notranslate"><span class="pre">Tools</span></code> and select <code class="docutils literal notranslate"><span class="pre">Load</span> <span class="pre">from</span> <span class="pre">file...</span></code>.</p></li>
+<li><p>Select the appropriate file <a class="reference download internal" download="" href="../_downloads/99b153cf580937bcee648632a3d72e10/clover5.params"><span class="xref download myst">clover5.params</span></a>.</p></li>
+<li><p>Wait for the process to finish, then verify that the values have been applied correctly.</p></li>
+</ol>
+</section>
+</section>
+<section id="pid-controller-tuning">
+<h2>PID Controller Tuning<a class="headerlink" href="#pid-controller-tuning" title="Link to this heading">¶</a></h2>
+<p>The PID (Proportional-Integral-Derivative) controller manages the stability of your drone.
+For initial setup, use the following averaged coefficients:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_PITCHRATE_P</span></code> = 0.176</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_PITCHRATE_I</span></code> = 0.213</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_PITCHRATE_D</span></code> = 0.0018</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_ROLLRATE_P</span></code> = 0.176</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_ROLLRATE_I</span></code> = 0.213</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_ROLLRATE_D</span></code> = 0.0018</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_YAWRATE_P</span></code> = 0.25</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MC_YAWRATE_I</span></code> = 0.09</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_XY_P</span></code> = 1.8</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_Z_P</span></code> = 1.5</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_XY_VEL_P_ACC</span></code> = 3.45</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_XY_VEL_D_ACC</span></code> = 0.15</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_XY_VEL_I_ACC</span></code> = 1.0</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_Z_VEL_P_ACC</span></code> = 5.5</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_Z_VEL_I_ACC</span></code> = 2.3</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_THR_HOVER</span></code> = 0.4</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MPC_ACC_DOWN_MAX</span></code> = 2.0</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>While these averaged values provide a stable starting point, ideal flight performance requires manual PID tuning tailored to your specific quadcopter’s weight, center of gravity, and motor efficiency.</p>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="QGC/Calibration.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Sensor Calibration Guide</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../Setup.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Setup Guide</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Lapin Matvey. Version: local
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Flight Controller</a><ul>
+<li><a class="reference internal" href="#how-to-install-qgroundcontrol">How to Install QGroundControl</a></li>
+<li><a class="reference internal" href="#how-to-upload-firmware">How to Upload Firmware</a></li>
+<li><a class="reference internal" href="#post-installation-configuration">Post-Installation Configuration</a><ul>
+<li><a class="reference internal" href="#frame-configuration">Frame Configuration</a></li>
+<li><a class="reference internal" href="#parameter-configuration">Parameter Configuration</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pid-controller-tuning">PID Controller Tuning</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    </body>
+</html>
