@@ -1,5 +1,94 @@
 # Клевер 5 в UTM — памятка по симулятору
 
+
+
+
+
+
+tile_size = 640
+stride = 480
+
+img = cv2.imread("shelf.jpg")
+h, w = img.shape[:2]
+
+result = img.copy()
+detector = cv2.QRCodeDetector()
+
+for y in range(0, h, stride):
+    for x in range(0, w, stride):
+        tile = img[y:y+tile_size, x:x+tile_size]
+
+        found, points = detector.detectMulti(tile)
+
+        if found:
+            for pts in points:
+                pts = pts + np.array([x, y])
+                pts = pts.astype(np.int32)
+
+                cv2.polylines(
+                    result, [pts], True, (0, 255, 0), 3
+                )
+
+cv2.imwrite("result.jpg", result)
+
+
+
+
+
+
+
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+mask = cv2.inRange(gray, 0, 70)
+
+kernel = cv2.getStructuringElement(
+    cv2.MORPH_ELLIPSE, (9, 9)
+)
+
+mask = cv2.morphologyEx(
+    mask, cv2.MORPH_CLOSE, kernel
+)
+
+mask = cv2.dilate(mask, kernel, iterations=1)
+
+contours, _ = cv2.findContours(
+    mask, cv2.RETR_EXTERNAL,
+    cv2.CHAIN_APPROX_SIMPLE
+)
+
+for cnt in contours:
+    if cv2.contourArea(cnt) > 500:
+        x, y, w, h = cv2.boundingRect(cnt)
+        cv2.rectangle(img, (x, y),
+                      (x+w, y+h), (0, 255, 0), 2)
+
+
+
+
+
+
+
+result = cv2.matchTemplate(
+    gray, template, cv2.TM_CCOEFF_NORMED
+)
+
+_, score, _, location = cv2.minMaxLoc(result)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Команды ниже выполняются **внутри гостевой Linux**. На Mac нужно только открыть UTM, запустить виртуальную машину и при необходимости выбрать общую папку. В готовом образе Clover2 рабочая область ROS 2 обычно находится в `~/clover2-dev`. Если образ ещё не импортирован, см. `docs-md/ru/Simulator/Installation/UTM.md`.
 
 ## Обычный запуск
