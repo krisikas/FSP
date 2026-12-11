@@ -1,0 +1,11 @@
+newmtl grass_surround
+Ka 0.65 0.65 0.65
+Kd 1 1 1
+Ks 0 0 0
+map_Kd grass.jpg
+
+newmtl grass_pitch
+Ka 0.65 0.65 0.65
+Kd 1 1 1
+Ks 0 0 0
+map_Kd grass.jpg

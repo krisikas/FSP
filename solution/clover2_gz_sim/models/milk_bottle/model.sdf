@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="milk_bottle">
+    <static>true</static>
+    <link name="body">
+      <visual name="appearance">
+        <pose>0 0 0 1.57079632679 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://milk_bottle/milk_bottle.glb</uri>
+            <scale>1.45 1.45 1.45</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="bottle">
+        <pose>0 0 0.097875 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.05655</radius>
+            <length>0.19575</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="shoulder">
+        <pose>0 0 0.218225 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.04495</radius>
+            <length>0.04495</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="neck">
+        <pose>0 0 0.270425 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.03161</radius>
+            <length>0.05945</length>
+          </cylinder>
+        </geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>
