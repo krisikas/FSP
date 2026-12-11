@@ -199,10 +199,10 @@ ls -ld /mnt/nto/Coding /mnt/nto/DocFull
 ```bash
 cd ~
 sudo apt-get update && sudo apt-get install -y bindfs
-sudo mkdir -p /mnt/nto_raw
-sudo umount /mnt/nto
-sudo mount -t 9p -o trans=virtio,version=9p2000.L,rw,access=any share /mnt/nto_raw
-sudo bindfs -u pi -g pi /mnt/nto_raw /mnt/nto
+sudo mkdir -p /mnt/fsp_raw
+sudo umount /mnt/fsp
+sudo mount -t 9p -o trans=virtio,version=9p2000.L,rw,access=any share /mnt/fsp_raw
+sudo bindfs -u pi -g pi /mnt/fsp_raw /mnt/fsp
 ```
 
 Выполняй команды по порядку и остановись при ошибке. Если `/mnt/nto` ещё не существует, сначала создай его через `sudo mkdir -p /mnt/nto`. Если он уже не смонтирован, пропусти `umount`. Проверь обе точки через `findmnt --mountpoint /mnt/nto_raw` и `findmnt --mountpoint /mnt/nto`. Если запись по-прежнему недоступна, проверь **Read Only** в UTM и наличие прав на папку на Mac. Флаг `rw` в госте сам по себе эти ограничения не меняет.

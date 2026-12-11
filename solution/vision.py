@@ -131,29 +131,101 @@
 
 
 
+from pathlib import Path
+
 import cv2
 import numpy as np
 import consts as c
 
 
 qcd = cv2.QRCodeDetector()
+klever = cv2.imread(str(Path(__file__).with_name("klever_template.png")), cv2.IMREAD_GRAYSCALE)
+
+
+def isQR(pts):
+    if not np.isfinite(pts).all() or abs(cv2.contourArea(pts)) < 4:
+        return False
+    d = np.linalg.norm(pts - np.roll(pts, 1, axis=0), axis=1)
+    w, h = d[0] + d[2], d[1] + d[3]
+    return min(w, h) > 0 and max(w, h) <= 1.65 * min(w, h)
+
+
+def readQR(frame, gray):
+    data, pts, _ = qcd.detectAndDecode(gray)
+    if data:
+        return True, data
+
+    _, bw = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    ok, texts, multi, _ = qcd.detectAndDecodeMulti(bw)
+    if ok:
+        for text in texts:
+            if text:
+                return True, text
+
+    found = False
+    square = np.float32([[0, 0], [191, 0], [191, 191], [0, 191]])
+    for group in (pts, multi):
+        if group is None:
+            continue
+        for p in group.reshape(-1, 4, 2):
+            p = p.astype(np.float32)
+            if not isQR(p):
+                continue
+            found = True
+
+            m = cv2.getPerspectiveTransform(p, square)
+            qr = cv2.warpPerspective(gray, m, (192, 192))
+            qr = cv2.copyMakeBorder(qr, 20, 20, 20, 20, cv2.BORDER_CONSTANT, value=255)
+            data, _, _ = qcd.detectAndDecode(qr)
+            if data:
+                return True, data
+
+    big = cv2.resize(frame, None, fx=2, fy=2)
+    data, pts, _ = qcd.detectAndDecode(big)
+    if data:
+        return True, data
+    if pts is not None and isQR(pts.reshape(4, 2)):
+        found = True
+    return found, ""
+
+
+def checkKlever(gray, limit):
+    edge = cv2.Canny(cv2.GaussianBlur(gray, (3, 3), 0), 35, 95)
+    for scale in (0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 1, 1.05, 1.10, 1.20):
+        tmpl = cv2.resize(klever, None, fx=scale, fy=scale, interpolation=cv2.INTER_NEAREST)
+        if tmpl.shape[0] <= edge.shape[0] and tmpl.shape[1] <= edge.shape[1]:
+            score = cv2.matchTemplate(edge, tmpl, cv2.TM_CCORR_NORMED).max()
+            if score >= limit:
+                return True
+    return False
+
+
+# names = ("klever_left.png", "klever_template.png", "klever_right.png")
+# klever_imgs = [cv2.imread(str(Path(__file__).with_name(name)), cv2.IMREAD_GRAYSCALE)
+#                for name in names if Path(__file__).with_name(name).is_file()]
+#
+# def checkKlever(gray, limit):
+#     edge = cv2.Canny(cv2.GaussianBlur(gray, (3, 3), 0), 35, 95)
+#     for src in klever_imgs:
+#         if src is None:
+#             continue
+#         for scale in (0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 1, 1.05, 1.10, 1.20):
+#             tmpl = cv2.resize(src, None, fx=scale, fy=scale, interpolation=cv2.INTER_NEAREST)
+#             if tmpl.shape[0] <= edge.shape[0] and tmpl.shape[1] <= edge.shape[1]:
+#                 score = cv2.matchTemplate(edge, tmpl, cv2.TM_CCORR_NORMED).max()
+#                 if score >= limit:
+#                     return True
+#     return False
 
 
 def checkWhat(frame):
 
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-
-    data, points, _ = qcd.detectAndDecode(gray)
-    if data:
-        return True, data
-
-    _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-    retval, decoded_info, points, _ = qcd.detectAndDecodeMulti(thresh)
-
-    valid_info = [info for info in decoded_info if info] if retval else []
-    if len(valid_info) > 0:
-        return True, valid_info[0]
-
+    qr, data = readQR(frame, gray)
+    if qr:
+        if not data and checkKlever(gray, 0.65):
+            return False, "klever_5"
+        return True, data or "none"
 
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
     
@@ -205,32 +277,88 @@ def checkWhat(frame):
         max_area = cv2.contourArea(biggest_contour)
         if(max_area > 500):
             return False, "mug"
+
+
+
+    if checkKlever(gray, 0.34):
+        return False, "klever_5"
+
     return False, "none"
 
 
 
-def proccess(rack, shelf, img, logger):
-    # img = cv2.imread(f"img/{rack}/plate{shelf}.png")
+def getShelfY(img):
+    h, w = img.shape[:2]
+    sy = h / 480
+    dy = int(350 * sy)
+    if h - dy < 3 or w < 8:
+        return int(290 * sy), h
 
-    if(shelf == 0):
-        img = img[310:,120:520]
-    elif(shelf == 1):
-        img = img[310:,120:520]
-    else:
-        img = img[310:,120:520]
+    hsv = cv2.cvtColor(img[dy:], cv2.COLOR_BGR2HSV)
+    wood = cv2.inRange(hsv, (8, 42, 45), (34, 220, 255)) > 0
+    dx = w // 8
+    rows = (wood.mean(axis=1) > 0.72) & (
+        wood[:, :dx].mean(axis=1) > 0.60
+    ) & (wood[:, -dx:].mean(axis=1) > 0.60)
+    ys = np.flatnonzero(rows[:-2] & rows[1:-1] & rows[2:])
+    if len(ys) == 0:
+        return int(290 * sy), h
+
+    y = dy + int(ys[-1]) + 2
+    return max(0, y - round(185 * sy)), min(h, y + round(8 * sy))
+
+
+def cropShelf(img):
+    h, w = img.shape[:2]
+    sx, sy = w / 640, h / 480
+    y1, y2 = int(290 * sy), h
+
+    crop = img[y1:y2, int(120 * sx):int(520 * sx)]
+    hsv = cv2.cvtColor(img[int(130 * sy):int(460 * sy)], cv2.COLOR_BGR2HSV)
+    mask = cv2.inRange(hsv, (0, 0, 8), (179, 105, 105))
+    kernel = np.ones((max(1, round(25 * sy)), 1), dtype=np.uint8)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+    cols = np.count_nonzero(mask, axis=0)
+
+    xs = []
+    for left, right in ((14, 175), (465, 626)):
+        left, right = int(left * sx), int(right * sx)
+        if right <= left:
+            return crop
+        x = left + np.argmax(cols[left:right])
+        if cols[x] < 80 * sy:
+            return crop
+        dx = max(1, round(14 * sx))
+        lo, hi = max(left, x - dx), min(right, x + dx + 1)
+        near = np.flatnonzero(cols[lo:hi] >= 0.75 * cols[x]) + lo
+        xs.append(int(np.median(near)))
+
+    x1, x2 = xs
+    width = x2 - x1
+    if not 360 * sx <= width <= 540 * sx:
+        return crop
+    dx = round(width * 0.06)
+    img = img[:, x1+dx:x2-dx]
+    y1, y2 = getShelfY(img)
+    return img[y1:y2, :]
+
+
+def proccess(rack, shelf, img, logger):
+    img = cropShelf(img)
+    crop_place = img.shape[1] // 3
     
     cv2.imwrite(f"img/{rack}/plate{shelf}.png", img)
     
-    obj_1 = checkWhat(img[:,:c.crop_place])
-    obj_2 = checkWhat(img[:,c.crop_place:(c.crop_place*2)])
-    obj_3 = checkWhat(img[:,(c.crop_place*2):])
+    obj_1 = checkWhat(img[:,:crop_place])
+    obj_2 = checkWhat(img[:,crop_place:(crop_place*2)])
+    obj_3 = checkWhat(img[:,(crop_place*2):])
 
     if(obj_1[1] != "none"):
-        logger.addObject(rack+1, shelf+1, obj_1[1], img[:,:(c.crop_place)])
+        logger.addObject(rack+1, shelf+1, obj_1[1], img[:,:crop_place])
         print(f"Detected on rack_{rack}, shelf_{shelf}: {obj_1[1]}")
     if(obj_2[1] != "none"):
-        logger.addObject(rack+1, shelf+1, obj_2[1], img[:,(c.crop_place):(c.crop_place*2)])
+        logger.addObject(rack+1, shelf+1, obj_2[1], img[:,crop_place:(crop_place*2)])
         print(f"Detected on rack_{rack}, shelf_{shelf}: {obj_2[1]}")
     if(obj_3[1] != "none"):
-        logger.addObject(rack+1, shelf+1, obj_3[1], img[:,(c.crop_place*2):])
+        logger.addObject(rack+1, shelf+1, obj_3[1], img[:,(crop_place*2):])
         print(f"Detected on rack_{rack}, shelf_{shelf}: {obj_3[1]}")

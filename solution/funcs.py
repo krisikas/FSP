@@ -39,7 +39,7 @@ class Mission:
         time.sleep(0.8)
         print(f"Save report rack{id}")
         cv2.imwrite(f"report/rack{id+1}.png", self.getImg())
-        logger.addRack(id+1, f"report/rack{id}.jpg")
+        logger.addRack(id+1, f"report/rack{id+1}.jpg")
 
         for i in range(3):
             self.nav(x=self.racks_shelfs_poses[id][0], y=self.racks_shelfs_poses[id][1], z=self.shelfs_z[i], yaw=self.racks_shelfs_poses[id][2])
